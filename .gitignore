@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# data and run outputs (Teeth3DS+ is CC BY-NC-ND: never commit processed scans)
+data/
+runs/
+results/
+*.zip
+*.npz
+*.pt
+kaggle_upload/

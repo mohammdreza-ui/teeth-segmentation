@@ -1,0 +1,9 @@
+# torch: install the build matching your CUDA from https://pytorch.org (Kaggle images already have it).
+torch>=2.1
+torch_geometric>=2.5   # pure Python; torch-scatter / torch-cluster are NOT needed
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+requests>=2.28
+pytest>=7          # tests only

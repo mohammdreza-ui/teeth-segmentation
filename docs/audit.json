@@ -1,0 +1,132 @@
+{
+  "scans": 1800,
+  "patients": 900,
+  "patients_with_both_jaws": 900,
+  "errors_in_preprocessing": 0,
+  "incomplete_scans_in_zips": 100,
+  "id_mismatch_filename_vs_json": 0,
+  "raw_vertices": {
+    "mean": 115966.31,
+    "std": 33022.65,
+    "min": 13034.0,
+    "5%": 73902.3,
+    "50%": 114560.0,
+    "95%": 170142.7,
+    "max": 259938.0
+  },
+  "simplified_vertices": {
+    "mean": 9997.56,
+    "std": 53.95,
+    "min": 9900.0,
+    "5%": 9911.95,
+    "50%": 9996.0,
+    "95%": 10087.0,
+    "max": 10100.0
+  },
+  "voxel_size": {
+    "mean": 0.69,
+    "std": 0.09,
+    "min": 0.29,
+    "5%": 0.54,
+    "50%": 0.7,
+    "95%": 0.84,
+    "max": 1.01
+  },
+  "mean_edge_length": {
+    "mean": 0.89,
+    "std": 0.11,
+    "min": 0.6,
+    "5%": 0.71,
+    "50%": 0.89,
+    "95%": 1.06,
+    "max": 1.21
+  },
+  "mean_mesh_degree": {
+    "mean": 5.97,
+    "std": 0.06,
+    "min": 5.78,
+    "5%": 5.84,
+    "50%": 6.0,
+    "95%": 6.02,
+    "max": 6.25
+  },
+  "isolated_vertices": {
+    "mean": 11.36,
+    "std": 17.82,
+    "min": 0.0,
+    "5%": 0.0,
+    "50%": 1.0,
+    "95%": 50.0,
+    "max": 88.0
+  },
+  "largest_extent": {
+    "mean": 78.67,
+    "std": 8.85,
+    "min": 56.32,
+    "5%": 62.59,
+    "50%": 80.56,
+    "95%": 90.74,
+    "max": 103.17
+  },
+  "units_note": "largest extents of 40-120 are consistent with millimetres",
+  "teeth_per_scan": {
+    "mean": 13.33,
+    "std": 1.21,
+    "min": 8.0,
+    "5%": 11.0,
+    "50%": 14.0,
+    "95%": 15.0,
+    "max": 16.0
+  },
+  "tooth_vertex_fraction_raw": {
+    "mean": 0.56,
+    "std": 0.08,
+    "min": 0.22,
+    "5%": 0.42,
+    "50%": 0.55,
+    "95%": 0.69,
+    "max": 0.75
+  },
+  "tooth_vertex_fraction_simplified": {
+    "mean": 0.47,
+    "std": 0.07,
+    "min": 0.26,
+    "5%": 0.37,
+    "50%": 0.48,
+    "95%": 0.58,
+    "max": 0.65
+  },
+  "scans_with_invalid_labels": 0,
+  "orientation": {
+    "lower": {
+      "mean_axis": [
+        0.023,
+        0.11,
+        0.994
+      ],
+      "resultant_length": 0.996
+    },
+    "upper": {
+      "mean_axis": [
+        0.019,
+        0.128,
+        0.992
+      ],
+      "resultant_length": 0.997
+    }
+  },
+  "coord_scale": 52.15146729199798,
+  "official_split": {
+    "train_scans": 1200,
+    "test_scans": 600,
+    "train_patients": 791,
+    "test_patients": 491,
+    "patients_in_both": 382,
+    "patients_only_train": 409,
+    "patients_only_test": 109,
+    "test_scans_with_sibling_in_train": 382,
+    "patient_level": false,
+    "listed_but_not_processed": 0,
+    "processed_but_not_listed": 0
+  }
+}

@@ -1,0 +1,9 @@
+task,model,seeds,tooth_iou,tooth_dice,miou,margin_assd,margin_hd95
+T1,PointNet++,1,0.965,0.982,–,0.172,1.021
+T1,DGCNN,1,0.962,0.981,–,0.191,1.173
+T1,GNN (mesh edges),1,0.967,0.983,–,0.172,1.190
+T1,GNN (kNN graph),1,0.966,0.983,–,0.179,1.259
+T2,PointNet++,1,0.930,0.963,0.845,0.385,2.055
+T2,DGCNN,1,0.927,0.962,0.847,0.412,2.264
+T2,GNN (mesh edges),1,0.933,0.965,0.831,0.397,2.554
+T2,GNN (kNN graph),1,0.928,0.962,0.824,0.436,2.879
