@@ -88,7 +88,7 @@ def build(runs: Path, results: Path, phase3: Path, leak_model: str = "dgcnn") ->
                             + (f", mean ± sd over {len(g[g.model == best])} seeds)." if n_seeds > 1 else ", one seed)."))
     if audit and "official_split" in audit:
         o = audit["official_split"]
-        abstract.append(f"The official split is not patient-level: {o['patients_in_both']} patients have one jaw "
+        abstract.append(f"The Teeth3DS split is not patient-level: {o['patients_in_both']} patients have one jaw "
                         "in train and the other in test.")
     mk = paired_diff(pat, "patient", "patient", "gnn_knn", "gnn_mesh") if not pat.empty else pd.DataFrame()
     leak = paired_diff(df, "leak_clean", "leak_sibling", leak_model, leak_model) if not df.empty else pd.DataFrame()
@@ -114,7 +114,7 @@ def build(runs: Path, results: Path, phase3: Path, leak_model: str = "dgcnn") ->
             "vertices, so scores here weight surface area more evenly than raw-vertex scores.")))
         if "official_split" in audit:
             o = audit["official_split"]
-            B.append(Block("p", f"Official split: {o['train_scans']} train and {o['test_scans']} test scans; "
+            B.append(Block("p", f"Teeth3DS split: {o['train_scans']} train and {o['test_scans']} test scans; "
                                 f"{o['patients_in_both']} patients appear on both sides "
                                 f"({o['test_scans_with_sibling_in_train']} test scans have their sibling jaw in "
                                 "training). All main results therefore use our own 70/10/20 split by patient."))
@@ -352,10 +352,10 @@ class _Pdf:
 
 
 def render_pdf(blocks: list[Block], path: Path, author: str, affiliation: str) -> int:
-    doc = _Pdf(path, "ARTIS technical report")
+    doc = _Pdf(path, "Teeth3DS+ patient-level evaluation report")
     doc.text(TITLE, size=15, weight="bold", gap=0.12)
     doc.text(author + (f" · {affiliation}" if affiliation else ""), size=10, gap=0.02)
-    doc.text(f"Technical report · {time.strftime('%B %Y')} · code: ARTIS repository", size=8.5, color="#52514e",
+    doc.text(f"Technical report · {time.strftime('%B %Y')} · code: GitHub repository", size=8.5, color="#52514e",
              gap=0.2)
     for b in blocks:
         if b.kind == "h1":
@@ -409,8 +409,8 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     with log_to(out / "report.log", "report"):
         blocks = build(a.runs, a.results, phase3, a.leak_model)
-        pages = render_pdf(blocks, out / "ARTIS_technical_report.pdf", a.author, a.affiliation)
-        render_md(blocks, out / "ARTIS_technical_report.md", a.author, a.affiliation)
+        pages = render_pdf(blocks, out / "Teeth3DS_technical_report.pdf", a.author, a.affiliation)
+        render_md(blocks, out / "Teeth3DS_technical_report.md", a.author, a.affiliation)
         print(f"report: {pages} pages -> {out}")
 
 

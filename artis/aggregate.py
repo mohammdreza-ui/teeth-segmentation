@@ -163,7 +163,7 @@ def write_report(runs_dir: Path, out: Path, figures: list[str] | None = None, le
                      + ", ".join(f"{j}: {v['resultant_length']}" for j, v in a["orientation"].items()) + "\n")
         if "official_split" in a:
             o = a["official_split"]
-            parts.append(f"- **Official split:** {o['patients_in_both']} patients have one jaw in train and the "
+            parts.append(f"- **Teeth3DS split:** {o['patients_in_both']} patients have one jaw in train and the "
                          f"other in test ({o['test_scans_with_sibling_in_train']} of {o['test_scans']} test scans). "
                          f"Patient-level: **{o['patient_level']}**.\n")
     parts += ["\n## Models (patient-level split)\n", _md(tm),

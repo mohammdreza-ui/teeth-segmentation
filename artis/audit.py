@@ -1,4 +1,4 @@
-"""Phase 0 audit: units, orientation, vertex counts, labels, and the official split.
+"""Phase 0 audit: units, orientation, vertex counts, labels, and the Teeth3DS split.
 
     python -m artis.audit --processed data/processed --splits data/splits --out results
 """

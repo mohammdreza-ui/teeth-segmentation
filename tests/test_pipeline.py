@@ -103,7 +103,7 @@ def test_report_and_figures(processed):
     figs = plots.make_all(
         processed / "runs", processed / "results", processed / "processed")
     names = {f.rsplit("/", 1)[-1] for f in figs}
-    for expected in ("fig_dataset.png", "fig_official_split.png", "fig_models.png", "fig_fdi_chart.png",
+    for expected in ("fig_dataset.png", "fig_teeth3ds_split.png", "fig_models.png", "fig_fdi_chart.png",
                      "fig_confusion.png", "fig_tooth_types.png", "fig_curves.png", "fig_examples.png"):
         assert expected in names, expected
     # A 2-epoch CPU model can predict no tooth vertices at all, leaving no margin; test that figure directly.
@@ -112,7 +112,7 @@ def test_report_and_figures(processed):
                           "margin_assd": rng.gamma(2, 0.4, 40)})
     assert plots.fig_margin(scans, processed / "results").exists()
     text = aggregate.write_report(processed / "runs", processed / "results", figs)
-    assert "## Models" in text and "Official split" in text
+    assert "## Models" in text and "Teeth3DS split" in text
 
 
 def test_phase3_and_report(processed, monkeypatch):
@@ -141,9 +141,9 @@ def test_phase3_and_report(processed, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["report", "--runs", str(processed / "runs"), "--results",
                                       str(processed / "results"), "--author", "Test Author"])
     report.main()
-    pdf = processed / "results" / "report" / "ARTIS_technical_report.pdf"
+    pdf = processed / "results" / "report" / "Teeth3DS_technical_report.pdf"
     assert pdf.exists() and pdf.read_bytes()[:4] == b"%PDF"
-    md = (processed / "results" / "report" / "ARTIS_technical_report.md").read_text()
+    md = (processed / "results" / "report" / "Teeth3DS_technical_report.md").read_text()
     assert "Test Author" in md and "Calibration" in md
 
 

@@ -1,4 +1,4 @@
-"""Download Teeth3DS+ zips and the official split files from OSF.
+"""Download Teeth3DS+ zips and the Teeth3DS split files from OSF.
 
 Range requests are not supported by the OSF file server, so each file is streamed
 in full, retried on failure and checked against the size and md5 published by OSF.
@@ -138,7 +138,7 @@ def download_splits(splits_dir: Path) -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--zips-dir", type=Path, help="where to put the data_part_*.zip files")
-    ap.add_argument("--splits-dir", type=Path, help="where to put the official split files")
+    ap.add_argument("--splits-dir", type=Path, help="where to put the Teeth3DS split files")
     ap.add_argument("--parts", type=int, nargs="*", help="data part numbers (1-7); default all")
     a = ap.parse_args()
     if a.splits_dir:

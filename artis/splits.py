@@ -86,7 +86,7 @@ def patient_overlap(df: pd.DataFrame, split: dict) -> dict:
 
 
 def read_official_split(splits_dir: Path) -> dict:
-    """Official Teeth3DS split: {'train': [...], 'test': [...]} of scan ids."""
+    """Teeth3DS split: {'train': [...], 'test': [...]} of scan ids."""
     d = Path(splits_dir) / OFFICIAL_SPLIT_DIR
     out = {"train": [], "test": []}
     for f in sorted(d.glob("*.txt")):
@@ -94,12 +94,12 @@ def read_official_split(splits_dir: Path) -> dict:
         if key:
             out[key] += [line.strip() for line in f.read_text().splitlines() if line.strip()]
     if not out["train"] or not out["test"]:
-        raise FileNotFoundError(f"official split files not found in {d}")
+        raise FileNotFoundError(f"Teeth3DS split files not found in {d}")
     return out
 
 
 def audit_official_split(splits_dir: Path) -> dict:
-    """Does the official split keep each patient on one side?"""
+    """Does the Teeth3DS split keep each patient on one side?"""
     off = read_official_split(splits_dir)
     pid = lambda s: s.rsplit("_", 1)[0]  # noqa: E731
     tr, te = {pid(s) for s in off["train"]}, {pid(s) for s in off["test"]}

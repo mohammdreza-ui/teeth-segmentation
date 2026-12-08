@@ -471,7 +471,7 @@ def fig_dataset(processed: Path | None, out: Path):
     return _save(fig, out / "fig_dataset.png")
 
 
-def fig_official_split(audit_path: Path, out: Path):
+def fig_teeth3ds_split(audit_path: Path, out: Path):
     if not audit_path.exists():
         return None
     a = json.loads(audit_path.read_text()).get("official_split")
@@ -491,9 +491,9 @@ def fig_official_split(audit_path: Path, out: Path):
         left += n
     ax.set_xlim(0, total)
     ax.set_axis_off()
-    ax.set_title(f"Official Teeth3DS split, by patient: {a['patients_in_both']} patients have\n"
+    ax.set_title(f"Teeth3DS split, by patient: {a['patients_in_both']} patients have\n"
                  "one jaw in train and the other jaw in test", fontsize=10)
-    return _save(fig, out / "fig_official_split.png")
+    return _save(fig, out / "fig_teeth3ds_split.png")
 
 
 def make_all(runs_dir: Path, out: Path, processed: Path | None = None, leak_model: str = "dgcnn") -> list[str]:
@@ -504,7 +504,7 @@ def make_all(runs_dir: Path, out: Path, processed: Path | None = None, leak_mode
     scans = per_scan(runs_dir)
 
     jobs = [("dataset", lambda: fig_dataset(processed, out)),
-            ("official split", lambda: fig_official_split(out / "audit.json", out))]
+            ("Teeth3DS split", lambda: fig_teeth3ds_split(out / "audit.json", out))]
     if not df.empty:
         mk = paired_diff(df[df.split == "patient"], "patient", "patient", "gnn_knn", "gnn_mesh")
         leak = paired_diff(df, "leak_clean", "leak_sibling", leak_model, leak_model)

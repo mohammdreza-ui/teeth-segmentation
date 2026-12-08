@@ -124,7 +124,7 @@ subprocess.run([sys.executable, "-m", "artis.report", "--runs", str(RUNS), "--re
                 "--author", AUTHOR, "--affiliation", AFFILIATION], check=True)
 for f in sorted((WORK / "results" / "phase3").glob("fig_*.png")):
     print(f.name); display(Image(filename=str(f)))
-print("report:", WORK / "results" / "report" / "ARTIS_technical_report.pdf")
+print("report:", WORK / "results" / "report" / "Teeth3DS_technical_report.pdf")
 """),
     ("code", """# Logs for later: every run has runs/<run>/train.log; the runners, preprocessing, phase 3 and report
 # write runner_shard*.log, processed/preprocess.log, results/phase3/phase3.log, results/report/report.log.
